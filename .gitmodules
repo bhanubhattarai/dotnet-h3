@@ -1,0 +1,3 @@
+[submodule "Binding/native/h3"]
+	path = Binding/native/h3
+	url = git@github.com:uber/h3.git

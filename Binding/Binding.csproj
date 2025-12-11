@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetName>Binding</TargetName>
+        <Version>4.1.1</Version>
+        <OutputType>Library</OutputType>
+        <H3NativeDir>$(MSBuildProjectDirectory)/native/h3</H3NativeDir>
+        <H3NativeBuildDir>$(H3NativeDir)/build</H3NativeBuildDir>
+    </PropertyGroup>
+
+    <Target Name="BuildNative" BeforeTargets="Build">
+        <MakeDir Directories="$(H3NativeBuildDir)"/>
+        <Exec Command="cmake -S $(H3NativeDir) -B $(H3NativeBuildDir) -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON"/>
+        <Exec Command="cmake --build $(H3NativeBuildDir) --config Release -j $(nproc)"/>
+    </Target>
+    <ItemGroup>
+        <NativeLibrary Include="$(H3NativeBuildDir)/lib/libh3.so"
+                       Pack="true"
+                       PackagePath="runtimes/linux-x64/native"/>
+    </ItemGroup>
+</Project>
