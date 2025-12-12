@@ -16,23 +16,23 @@ public class IndexingTest(ITestOutputHelper outputHelper)
     [Fact]
     public void TestLatLngToCell()
     {
-        H3Binding.LatLngToCell(Home, 10, out var h3Index);
-        H3Binding.LatLngToCell(in Tower, 12, out var towerIndex);
+        H3Native.LatLngToCell(Home, 10, out var h3Index);
+        H3Native.LatLngToCell(in Tower, 12, out var towerIndex);
         outputHelper.WriteLine($"H3Index: {h3Index:x}");
         outputHelper.WriteLine($"Tower: {towerIndex:x}");
         Assert.NotEqual(0UL, h3Index);
-        Assert.Equal(12, H3Binding.GetResolution(towerIndex));
-        Assert.Equal(10, H3Binding.GetResolution(h3Index));
+        Assert.Equal(12, H3Native.GetResolution(towerIndex));
+        Assert.Equal(10, H3Native.GetResolution(h3Index));
     }
 
     [Fact]
     public unsafe void TestGridDisk()
     {
         const int k = 2;
-        H3Binding.LatLngToCell(Home, 10, out var h3Index);
-        H3Binding.MaxGridDiskSize(k, out var diskCount);
+        H3Native.LatLngToCell(Home, 10, out var h3Index);
+        H3Native.MaxGridDiskSize(k, out var diskCount);
         Span<H3Index> indices = stackalloc H3Index[(int)diskCount];
-        H3Binding.GridDisk(h3Index, k, indices, (int)diskCount);
+        H3Native.GridDisk(h3Index, k, indices, (int)diskCount);
         var sb = new StringBuilder();
         foreach (var i in indices)
         {
@@ -46,10 +46,10 @@ public class IndexingTest(ITestOutputHelper outputHelper)
     public unsafe void TestGridRing()
     {
         const int k = 2;
-        H3Binding.LatLngToCell(Home, 10, out var h3Index);
-        H3Binding.MaxGridRingSize(k, out var ringCount);
+        H3Native.LatLngToCell(Home, 10, out var h3Index);
+        H3Native.MaxGridRingSize(k, out var ringCount);
         Span<H3Index> indices = stackalloc H3Index[(int)ringCount];
-        H3Binding.GridRing(h3Index, k, indices, (int)ringCount);
+        H3Native.GridRing(h3Index, k, indices, (int)ringCount);
         var sb = new StringBuilder();
         foreach (var i in indices)
         {
@@ -63,11 +63,11 @@ public class IndexingTest(ITestOutputHelper outputHelper)
     public unsafe void TestCellToChildren()
     {
         const int res = 12;
-        H3Binding.LatLngToCell(Home, 10, out var h3Index);
+        H3Native.LatLngToCell(Home, 10, out var h3Index);
         outputHelper.WriteLine($"Parent: {h3Index:x}");
-        H3Binding.CellToChildrenSize(h3Index, res, out var count);
+        H3Native.CellToChildrenSize(h3Index, res, out var count);
         Span<H3Index> indices = stackalloc H3Index[(int)count];
-        H3Binding.CellToChildren(h3Index, res, indices, (int)count);
+        H3Native.CellToChildren(h3Index, res, indices, (int)count);
         var sb = new StringBuilder();
         foreach (var i in indices)
         {
