@@ -14,10 +14,16 @@
         <H3NativeLibraryPath>$(H3NativeBuildDir)/lib/libh3.so</H3NativeLibraryPath>
     </PropertyGroup>
 
-    <Target Name="BuildNative" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+        <NativeSourceFiles Include="$(H3NativeDir)/src/h3lib/**"/>
+    </ItemGroup>
+
+    <Target Name="BuildNative" BeforeTargets="BeforeBuild" Inputs="@(NativeSourceFiles)"
+            Outputs="$(H3NativeLibraryPath)"
+    >
         <Message Text="Build H3 native library using CMake" Importance="high"/>
         <MakeDir Directories="$(H3NativeBuildDir)"/>
-        <Exec Command="cmake -S $(H3NativeDir) -B $(H3NativeBuildDir) -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON"/>
+        <Exec Command="cmake -S $(H3NativeDir) -B $(H3NativeBuildDir) -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DENABLE_FORMAT=OFF"/>
         <Exec Command="cmake --build $(H3NativeBuildDir) --config Release -j $(nproc) --target h3"/>
     </Target>
     <ItemGroup>
