@@ -27,7 +27,7 @@ public static partial class H3Binding
 
     // // H3Error gridDisk(H3Index origin, int k, H3Index* out);
     [LibraryImport(LibName, EntryPoint = "gridDisk")]
-    public static partial int GridDisk(H3Index origin, int k,
+    public static partial H3Error GridDisk(H3Index origin, int k,
         [MarshalUsing(CountElementName = nameof(count))]
         Span<H3Index> outIndices, int count);
 
@@ -38,7 +38,7 @@ public static partial class H3Binding
     //
     // // H3Error maxGridRingSize(int k, int64_t* out);
     [LibraryImport(LibName, EntryPoint = "maxGridRingSize")]
-    public static partial int MaxGridRingSize(int k, out long size);
+    public static partial H3Error MaxGridRingSize(int k, out long size);
 
     // // H3Error gridRing(H3Index origin, int k, H3Index* out);
     [LibraryImport(LibName, EntryPoint = "gridRing")]

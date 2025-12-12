@@ -41,4 +41,39 @@ public class IndexingTest(ITestOutputHelper outputHelper)
 
         outputHelper.WriteLine(sb.ToString());
     }
+
+    [Fact]
+    public unsafe void TestGridRing()
+    {
+        const int k = 2;
+        H3Binding.LatLngToCell(Home, 10, out var h3Index);
+        H3Binding.MaxGridRingSize(k, out var ringCount);
+        Span<H3Index> indices = stackalloc H3Index[(int)ringCount];
+        H3Binding.GridRing(h3Index, k, indices, (int)ringCount);
+        var sb = new StringBuilder();
+        foreach (var i in indices)
+        {
+            sb.Append($"{i:x},");
+        }
+
+        outputHelper.WriteLine(sb.ToString());
+    }
+
+    [Fact]
+    public unsafe void TestCellToChildren()
+    {
+        const int res = 12;
+        H3Binding.LatLngToCell(Home, 10, out var h3Index);
+        outputHelper.WriteLine($"Parent: {h3Index:x}");
+        H3Binding.CellToChildrenSize(h3Index, res, out var count);
+        Span<H3Index> indices = stackalloc H3Index[(int)count];
+        H3Binding.CellToChildren(h3Index, res, indices, (int)count);
+        var sb = new StringBuilder();
+        foreach (var i in indices)
+        {
+            sb.Append($"{i:x},");
+        }
+
+        outputHelper.WriteLine(sb.ToString());
+    }
 }
