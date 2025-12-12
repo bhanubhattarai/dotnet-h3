@@ -6,6 +6,7 @@
         <OutputType>Library</OutputType>
         <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
         <IsPackable>true</IsPackable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
     <PropertyGroup>
