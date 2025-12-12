@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Binding/Binding.csproj" />
+  <Project Path="BindingTest/BindingTest.csproj" />
 </Solution>
