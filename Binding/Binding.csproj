@@ -4,11 +4,14 @@
         <TargetName>Binding</TargetName>
         <Version>4.1.1</Version>
         <OutputType>Library</OutputType>
+        <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+        <IsPackable>true</IsPackable>
+    </PropertyGroup>
+
+    <PropertyGroup>
         <H3NativeDir>$(MSBuildProjectDirectory)/native/h3</H3NativeDir>
         <H3NativeBuildDir>$(H3NativeDir)/build</H3NativeBuildDir>
         <H3NativeLibraryPath>$(H3NativeBuildDir)/lib/libh3.so</H3NativeLibraryPath>
-        <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
-        <IsPackable>true</IsPackable>
     </PropertyGroup>
 
     <Target Name="BuildNative" BeforeTargets="BeforeBuild">
